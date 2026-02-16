@@ -1,0 +1,53 @@
+[gd_scene load_steps=4 format=3 uid="uid://cps1gjn8q3bbb"]
+
+[ext_resource type="Script" uid="uid://53rrcvk762c5" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://cki0qyfxncq60" path="res://house.jpg" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://buwlgdr440dg5" path="res://spooky_house_entrance.png" id="2_h2yge"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1155.0
+offset_bottom = 649.0
+script = ExtResource("1_0xm2m")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(581, 289)
+scale = Vector2(0.64746094, 0.46289063)
+texture = ExtResource("2_h2yge")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(584, 333)
+scale = Vector2(4, 4)
+texture = ExtResource("1_ig7tw")
+
+[node name="Story_Label" type="Label" parent="."]
+unique_name_in_owner = true
+modulate = Color(0, 0, 0, 1)
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 76.0
+offset_top = 24.0
+offset_right = 1134.0
+offset_bottom = 249.0
+theme_override_constants/line_spacing = 1
+
+[node name="GridContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 534.0
+offset_right = 693.0
+offset_bottom = 646.0
+
+[node name="Top_Button" type="Button" parent="GridContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Bottom_button" type="Button" parent="GridContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[connection signal="button_down" from="GridContainer/Top_Button" to="." method="_on_top_button_button_down"]
+[connection signal="button_up" from="GridContainer/Top_Button" to="." method="_on_top_button_button_up"]
+[connection signal="pressed" from="GridContainer/Top_Button" to="." method="_on_top_button_pressed"]
+[connection signal="pressed" from="GridContainer/Bottom_button" to="." method="_on_bottom_button_pressed"]
